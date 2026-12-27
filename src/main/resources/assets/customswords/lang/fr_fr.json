@@ -1,0 +1,12 @@
+{
+  "message.customswords.cooldown": "%s se recharge dans %s s",
+  "message.customswords.dash": "Dash",
+  "message.customswords.hook": "Grappin",
+  "message.customswords.guardian": "Bouclier",
+  "message.customswords.hook.no_target": "Aucune cible en vue",
+  "message.customswords.hook.success": "Attrapé !",
+  "message.customswords.guardian.activated": "Bouclier activé !",
+  "message.customswords.strike.activated": "Foudre !",
+  "message.customswords.void.activated": "Ténèbres !",
+  "message.customswords.void.target": "Le vide t’aveugle…"
+}
