@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "customswords",
+  "version": "${version}",
+  "name": "Custom Swords",
+  "description": "Dash Sword, Strike Sword et Void Sword. Mod côté serveur : les joueurs n'ont rien à installer.",
+  "authors": ["Claude"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {"main": ["fr.customswords.CustomSwords"]},
+  "depends": {"fabricloader": ">=0.16.0", "fabric-api": "*", "minecraft": "~1.21.11", "java": ">=21"}
+}
