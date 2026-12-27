@@ -16,18 +16,9 @@
     "id": "minecraft:netherite_sword",
     "count": 1,
     "components": {
-      "minecraft:custom_name": {
-        "text": "🚀 Dash Sword",
-        "color": "aqua",
-        "italic": false
-      },
-      "minecraft:custom_data": {
-        "customswords": "dash"
-      },
-      "minecraft:use_cooldown": {
-        "seconds": 20,
-        "cooldown_group": "customswords:dash"
-      }
+      "minecraft:custom_name": {"text": "🚀 Dash Sword", "color": "aqua", "italic": false},
+      "minecraft:custom_data": {"customswords": "dash"},
+      "minecraft:use_cooldown": {"seconds": 20.0, "cooldown_group": "customswords:dash"}
     }
   }
 }

@@ -7,6 +7,13 @@
   "authors": ["Claude"],
   "license": "MIT",
   "environment": "*",
-  "entrypoints": {"main": ["fr.customswords.CustomSwords"]},
-  "depends": {"fabricloader": ">=0.16.0", "fabric-api": "*", "minecraft": "~1.21.11", "java": ">=21"}
+  "entrypoints": {
+    "main": ["fr.customswords.CustomSwords"]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "fabric-api": "*",
+    "minecraft": "~1.21.11",
+    "java": ">=21"
+  }
 }

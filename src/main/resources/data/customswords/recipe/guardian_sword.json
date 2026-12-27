@@ -16,18 +16,9 @@
     "id": "minecraft:netherite_sword",
     "count": 1,
     "components": {
-      "minecraft:custom_name": {
-        "text": "🛡 Guardian Sword",
-        "color": "blue",
-        "italic": false
-      },
-      "minecraft:custom_data": {
-        "customswords": "guardian"
-      },
-      "minecraft:use_cooldown": {
-        "seconds": 30,
-        "cooldown_group": "customswords:guardian"
-      }
+      "minecraft:custom_name": {"text": "🛡 Guardian Sword", "color": "blue", "italic": false},
+      "minecraft:custom_data": {"customswords": "guardian"},
+      "minecraft:use_cooldown": {"seconds": 30.0, "cooldown_group": "customswords:guardian"}
     }
   }
 }

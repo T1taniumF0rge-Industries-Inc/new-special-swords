@@ -66,7 +66,7 @@ public class CustomSwords implements ModInitializer {
     };
     static final int DASH_COOLDOWN = 20 * 20;   // 20 secondes
     static final int STRIKE_COOLDOWN = 15 * 20; // 15 secondes
-    static final int VOID_COOLDOWN = 25 * 20; // 25 secondes
+    static final int VOID_COOLDOWN = 25 * 20;   // 25 secondes
     static final int CHANCE = 10;               // 1 chance sur 10
     static final float STRIKE_DAMAGE = 4.0f;    // 2 cœurs
     static final int DARKNESS_TICKS = 5 * 20;   // 5 secondes
@@ -158,8 +158,8 @@ public class CustomSwords implements ModInitializer {
         return until == null || now(player) >= until;
     }
 
-    private static void message(ServerPlayer player, String key, ChatFormatting color, Object... args) {
-        player.sendSystemMessage(Component.translatable(key, args).withStyle(color), true);
+    private static void message(ServerPlayer player, String translationKey, ChatFormatting color, Object... args) {
+        player.sendSystemMessage(Component.translatable(translationKey, args).withStyle(color), true);
     }
 
     // ------------------------------------------------------------------ Dash Sword
@@ -178,17 +178,18 @@ public class CustomSwords implements ModInitializer {
         return InteractionResult.PASS;
     }
 
-    private static boolean checkCooldown(Map<UUID, Long> cooldowns, ServerPlayer player, String label) {
+    private static boolean checkCooldown(Map<UUID, Long> cooldowns, ServerPlayer player, String swordKey) {
         if (ready(cooldowns, player)) return true;
         long left = cooldowns.get(player.getUUID()) - now(player);
         message(player, "message.customswords.cooldown", ChatFormatting.GRAY,
-                Component.translatable(label), (int) Math.ceil(left / 20.0));
+                Component.translatable(swordKey), (int) Math.ceil(left / 20.0));
         return false;
     }
 
     private InteractionResult tryDash(ServerPlayer player, ItemStack stack) {
+
         if (activeDashes.containsKey(player.getUUID())) return InteractionResult.FAIL;
-        if (!checkCooldown(dashCooldowns, player, "message.customswords.dash")) return InteractionResult.FAIL;
+        if (!checkCooldown(dashCooldowns, player, "message.customswords.sword.dash")) return InteractionResult.FAIL;
 
         Vec3 dir = player.getLookAngle().normalize();
         activeDashes.put(player.getUUID(), new DashState(dir, 0));
@@ -254,7 +255,7 @@ public class CustomSwords implements ModInitializer {
     // ------------------------------------------------------------------ Hook Sword
 
     private InteractionResult tryHook(ServerPlayer player, ItemStack stack) {
-        if (!checkCooldown(hookCooldowns, player, "message.customswords.hook")) return InteractionResult.FAIL;
+        if (!checkCooldown(hookCooldowns, player, "message.customswords.sword.hook")) return InteractionResult.FAIL;
 
         LivingEntity target = findTarget(player, HOOK_RANGE);
         if (target == null) {
@@ -284,7 +285,7 @@ public class CustomSwords implements ModInitializer {
         }
         level.playSound(null, target.getX(), target.getY(), target.getZ(),
                 SoundEvents.FISHING_BOBBER_RETRIEVE, SoundSource.PLAYERS, 1.0f, 0.8f);
-        message(player, "message.customswords.hook.success", ChatFormatting.GOLD);
+        message(player, "message.customswords.hook.caught", ChatFormatting.GOLD);
         return InteractionResult.SUCCESS;
     }
 
@@ -316,7 +317,7 @@ public class CustomSwords implements ModInitializer {
     // ------------------------------------------------------------------ Guardian Sword
 
     private InteractionResult tryGuardian(ServerPlayer player, ItemStack stack) {
-        if (!checkCooldown(guardianCooldowns, player, "message.customswords.guardian")) return InteractionResult.FAIL;
+        if (!checkCooldown(guardianCooldowns, player, "message.customswords.sword.guardian")) return InteractionResult.FAIL;
 
         guardianCooldowns.put(player.getUUID(), now(player) + GUARDIAN_COOLDOWN);
         player.getCooldowns().addCooldown(stack, GUARDIAN_COOLDOWN);
@@ -359,7 +360,7 @@ public class CustomSwords implements ModInitializer {
                 level.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(STRIKE_DAMAGE_TYPE),
                 attacker);
         target.hurtServer(level, source, STRIKE_DAMAGE);
-        message(attacker, "message.customswords.strike.activated", ChatFormatting.YELLOW);
+        message(attacker, "message.customswords.strike.lightning", ChatFormatting.YELLOW);
     }
 
     // ------------------------------------------------------------------ Void Sword
@@ -378,9 +379,9 @@ public class CustomSwords implements ModInitializer {
                 SoundEvents.SCULK_SHRIEKER_SHRIEK, SoundSource.PLAYERS, 0.7f, 1.0f);
         level.sendParticles(ParticleTypes.SCULK_SOUL, target.getX(), target.getY() + 1.0, target.getZ(),
                 12, 0.3, 0.5, 0.3, 0.02);
-        message(attacker, "message.customswords.void.activated", ChatFormatting.DARK_PURPLE);
+        message(attacker, "message.customswords.void.darkness", ChatFormatting.DARK_PURPLE);
         if (target instanceof ServerPlayer sp) {
-            message(sp, "message.customswords.void.target", ChatFormatting.DARK_PURPLE);
+            message(sp, "message.customswords.void.blinded", ChatFormatting.DARK_PURPLE);
         }
     }
 }

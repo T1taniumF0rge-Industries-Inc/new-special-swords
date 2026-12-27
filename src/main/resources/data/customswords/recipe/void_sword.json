@@ -16,18 +16,9 @@
     "id": "minecraft:netherite_sword",
     "count": 1,
     "components": {
-      "minecraft:custom_name": {
-        "text": "👁 Void Sword",
-        "color": "dark_purple",
-        "italic": false
-      },
-      "minecraft:custom_data": {
-        "customswords": "void"
-      },
-      "minecraft:use_cooldown": {
-        "seconds": 25,
-        "cooldown_group": "customswords:void"
-      }
+      "minecraft:custom_name": {"text": "👁 Void Sword", "color": "dark_purple", "italic": false},
+      "minecraft:custom_data": {"customswords": "void"},
+      "minecraft:use_cooldown": {"seconds": 25.0, "cooldown_group": "customswords:void"}
     }
   }
 }

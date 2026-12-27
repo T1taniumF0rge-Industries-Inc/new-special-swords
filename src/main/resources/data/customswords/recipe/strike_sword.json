@@ -16,18 +16,9 @@
     "id": "minecraft:netherite_sword",
     "count": 1,
     "components": {
-      "minecraft:custom_name": {
-        "text": "⚡ Strike Sword",
-        "color": "yellow",
-        "italic": false
-      },
-      "minecraft:custom_data": {
-        "customswords": "strike"
-      },
-      "minecraft:use_cooldown": {
-        "seconds": 15,
-        "cooldown_group": "customswords:strike"
-      }
+      "minecraft:custom_name": {"text": "⚡ Strike Sword", "color": "yellow", "italic": false},
+      "minecraft:custom_data": {"customswords": "strike"},
+      "minecraft:use_cooldown": {"seconds": 15.0, "cooldown_group": "customswords:strike"}
     }
   }
 }

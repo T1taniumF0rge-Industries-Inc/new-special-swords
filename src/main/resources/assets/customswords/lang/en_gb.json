@@ -1,12 +1,12 @@
 {
-  "message.customswords.cooldown": "%s recharges in %s s",
-  "message.customswords.dash": "Dash",
-  "message.customswords.hook": "Grapple",
-  "message.customswords.guardian": "Shield",
-  "message.customswords.hook.no_target": "No target in sight",
-  "message.customswords.hook.success": "Target caught!",
+  "message.customswords.cooldown": "Cooldown: %1$s (%2$d s)",
+  "message.customswords.sword.dash": "Dash",
+  "message.customswords.sword.hook": "Grappling hook",
+  "message.customswords.sword.guardian": "Shield",
+  "message.customswords.hook.no_target": "No target in sight.",
+  "message.customswords.hook.caught": "Caught!",
   "message.customswords.guardian.activated": "Shield activated!",
-  "message.customswords.strike.activated": "Lightning!",
-  "message.customswords.void.activated": "Darkness!",
-  "message.customswords.void.target": "The void blinds you…"
+  "message.customswords.strike.lightning": "Lightning!",
+  "message.customswords.void.darkness": "Darkness!",
+  "message.customswords.void.blinded": "The void blinds you…"
 }

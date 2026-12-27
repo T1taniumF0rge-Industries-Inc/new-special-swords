@@ -16,18 +16,9 @@
     "id": "minecraft:netherite_sword",
     "count": 1,
     "components": {
-      "minecraft:custom_name": {
-        "text": "🪝 Hook Sword",
-        "color": "gold",
-        "italic": false
-      },
-      "minecraft:custom_data": {
-        "customswords": "hook"
-      },
-      "minecraft:use_cooldown": {
-        "seconds": 20,
-        "cooldown_group": "customswords:hook"
-      }
+      "minecraft:custom_name": {"text": "🪝 Hook Sword", "color": "gold", "italic": false},
+      "minecraft:custom_data": {"customswords": "hook"},
+      "minecraft:use_cooldown": {"seconds": 20.0, "cooldown_group": "customswords:hook"}
     }
   }
 }
